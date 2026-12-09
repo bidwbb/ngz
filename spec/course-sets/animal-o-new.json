@@ -1,0 +1,106 @@
+{
+  "spec_version": "0.1.0",
+  "id": "animal-o-new",
+  "name": "New Animal-O",
+  "short_name": "New",
+  "status": "agreed",
+  "builtin": true,
+  "description": "The new Animal-O courses on controls 31-40 (\"Cambridge Plays\"), matching the teaching kit's six 5-animal and four 10-animal clue sheets. Used by NGZ and EasySnec.",
+  "sources": [
+    "NGZ electron/renderer/src/utils.ts (ANIMAL_O_EVENT)",
+    "EasySnec src/easysnec/courses.py (\"Cambridge Plays Animal-O 5s\" and \"10s\")"
+  ],
+  "notes": [
+    "NGZ names the course 36 34 31 38 37 \"Blue Jay\"; EasySnec names it \"Bird\". The id is \"bird\" and \"Blue Jay\" is kept as an alias until the name is settled (spec README, open question Q1).",
+    "EasySnec splits this set into two toggles (5s and 10s). Here they are one set; the \"group\" field keeps the split.",
+    "Control labels (animal and emoji per control code) come from EasySnec's ANIMAL_MAPPING and EMOJI_MAPPING."
+  ],
+  "event_controls": [31, 32, 33, 34, 35, 36, 37, 38, 39, 40],
+  "control_labels": {
+    "31": {"animal": "Lion", "emoji": "🦁"},
+    "32": {"animal": "Frog", "emoji": "🐸"},
+    "33": {"animal": "Dog", "emoji": "🐕"},
+    "34": {"animal": "Octopus", "emoji": "🐙"},
+    "35": {"animal": "Bee", "emoji": "🐝"},
+    "36": {"animal": "Bird", "emoji": "🐦"},
+    "37": {"animal": "Elephant", "emoji": "🐘"},
+    "38": {"animal": "Penguin", "emoji": "🐧"},
+    "39": {"animal": "Crab", "emoji": "🦀"},
+    "40": {"animal": "Sheep", "emoji": "🐑"}
+  },
+  "courses": [
+    {
+      "id": "lion",
+      "name": "Lion",
+      "type": "inline",
+      "group": "5s",
+      "controls": [31, 33, 36, 38, 39]
+    },
+    {
+      "id": "dog",
+      "name": "Dog",
+      "type": "inline",
+      "group": "5s",
+      "controls": [33, 32, 40, 38, 34]
+    },
+    {
+      "id": "bee",
+      "name": "Bee",
+      "type": "inline",
+      "group": "5s",
+      "controls": [35, 37, 38, 40, 33]
+    },
+    {
+      "id": "bird",
+      "name": "Bird",
+      "aliases": [
+        "Blue Jay"
+      ],
+      "type": "inline",
+      "group": "5s",
+      "controls": [36, 34, 31, 38, 37]
+    },
+    {
+      "id": "elephant",
+      "name": "Elephant",
+      "type": "inline",
+      "group": "5s",
+      "controls": [37, 34, 31, 40, 39]
+    },
+    {
+      "id": "crab",
+      "name": "Crab",
+      "type": "inline",
+      "group": "5s",
+      "controls": [39, 31, 32, 35, 37]
+    },
+    {
+      "id": "sheep",
+      "name": "Sheep",
+      "type": "inline",
+      "group": "10s",
+      "controls": [40, 36, 34, 31, 32, 33, 35, 37, 38, 39]
+    },
+    {
+      "id": "frog",
+      "name": "Frog",
+      "type": "inline",
+      "group": "10s",
+      "controls": [32, 40, 39, 38, 35, 34, 36, 37, 31, 33]
+    },
+    {
+      "id": "octopus",
+      "name": "Octopus",
+      "type": "inline",
+      "group": "10s",
+      "controls": [34, 36, 39, 40, 32, 33, 37, 38, 31, 35]
+    },
+    {
+      "id": "penguin",
+      "name": "Penguin",
+      "type": "inline",
+      "group": "10s",
+      "controls": [38, 39, 32, 34, 35, 36, 37, 33, 31, 40]
+    }
+  ]
+}

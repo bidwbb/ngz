@@ -1,0 +1,15 @@
+{
+  "spec_version": "0.1.0",
+  "id": "basketball-o",
+  "name": "Basketball-O",
+  "short_name": "Basketball",
+  "status": "placeholder",
+  "builtin": true,
+  "description": "Placeholder for the built-in Basketball-O course set.",
+  "sources": [],
+  "notes": [
+    "TODO: control codes not yet provided (spec README, open question Q3). None were found in EasyGecNG, EasySnec, NGZ, curriculum or website. Probably the same in the new and old kits (to confirm)."
+  ],
+  "event_controls": [],
+  "courses": []
+}

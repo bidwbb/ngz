@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/bidwbb/ngz/spec/schema/grading-case.schema.json",
+  "title": "Grading case file",
+  "description": "A file of grading test cases on one topic, in spec/grading-cases/.",
+  "type": "object",
+  "required": ["spec_version", "topic", "description", "cases"],
+  "additionalProperties": false,
+  "properties": {
+    "spec_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "topic": { "description": "Must equal the file name without .json.", "type": "string" },
+    "description": { "type": "string" },
+    "cases": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/case" } }
+  },
+  "$defs": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "code": { "type": "integer", "minimum": 1, "maximum": 999 },
+    "time": {
+      "description": "Time of day as HH:MM:SS (24-hour clock).",
+      "type": "string",
+      "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]$"
+    },
+    "nullable_time": {
+      "anyOf": [{ "$ref": "#/$defs/time" }, { "type": "null" }]
+    },
+    "course_ref": {
+      "description": "\"<course set id>/<course id>\", or \"unknown\".",
+      "type": "string",
+      "pattern": "^(unknown|[a-z0-9]+(-[a-z0-9]+)*/[a-z0-9]+(-[a-z0-9]+)*)$"
+    },
+    "code_list_or_null": {
+      "anyOf": [
+        { "type": "array", "items": { "$ref": "#/$defs/code" } },
+        { "type": "null" }
+      ]
+    },
+    "case": {
+      "type": "object",
+      "required": ["id", "status", "description", "input", "expected"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "description": "Unique across all case files.", "$ref": "#/$defs/slug" },
+        "status": {
+          "description": "agreed = follows a decided rule; proposed = expected value not settled yet (see open_questions).",
+          "enum": ["agreed", "proposed"]
+        },
+        "description": { "type": "string" },
+        "open_questions": {
+          "description": "Ids of open questions in spec/README.md that this case depends on.",
+          "type": "array",
+          "items": { "type": "string", "pattern": "^Q[0-9]+$" }
+        },
+        "input": { "$ref": "#/$defs/input" },
+        "expected": { "$ref": "#/$defs/expected" }
+      }
+    },
+    "input": {
+      "type": "object",
+      "required": ["course_sets", "start_time", "finish_time", "punches"],
+      "additionalProperties": false,
+      "properties": {
+        "course_sets": {
+          "description": "Ids of the course sets switched on for this read.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/slug" }
+        },
+        "start_time": { "$ref": "#/$defs/nullable_time" },
+        "finish_time": { "$ref": "#/$defs/nullable_time" },
+        "check_time": { "$ref": "#/$defs/nullable_time" },
+        "clear_time": { "$ref": "#/$defs/nullable_time" },
+        "params": {
+          "description": "Overrides for spec/defaults.json params, for this case only.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "start_tolerance_seconds": { "type": "integer", "minimum": 0 },
+            "min_match_fraction": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        },
+        "punches": {
+          "description": "Punches in CARD MEMORY ORDER (never sorted by time).",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["code", "time"],
+            "additionalProperties": false,
+            "properties": {
+              "code": { "$ref": "#/$defs/code" },
+              "time": { "$ref": "#/$defs/time" }
+            }
+          }
+        }
+      }
+    },
+    "expected": {
+      "description": "Fields present are checked; fields left out are not.",
+      "type": "object",
+      "required": ["course", "verdict", "labels", "missing_controls", "extra_controls", "notes", "race_time_seconds"],
+      "additionalProperties": false,
+      "properties": {
+        "course": { "$ref": "#/$defs/course_ref" },
+        "display_name": { "description": "Name to show when several sets are enabled, e.g. \"New: Lion\".", "type": "string" },
+        "candidates": {
+          "description": "With the ambiguous note: the tied courses (compared as a set).",
+          "type": "array",
+          "minItems": 2,
+          "items": { "$ref": "#/$defs/course_ref" }
+        },
+        "verdict": { "enum": ["happy", "sad", "neutral"] },
+        "labels": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["missing", "shuffle", "backwards", "poison"] }
+        },
+        "missing_controls": { "$ref": "#/$defs/code_list_or_null" },
+        "extra_controls": { "$ref": "#/$defs/code_list_or_null" },
+        "notes": {
+          "description": "Compared as a set (order not significant).",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": ["no_time_missing_start", "no_time_missing_finish", "clear_your_card", "clocks_out_of_sync", "ambiguous"]
+          }
+        },
+        "race_time_seconds": { "anyOf": [{ "type": "integer", "minimum": 0 }, { "type": "null" }] },
+        "found_in_order": { "type": "integer", "minimum": 0 },
+        "dropped_punches": { "type": "integer", "minimum": 0 },
+        "score": { "type": "integer" },
+        "max_score": { "type": "integer", "minimum": 0 },
+        "safe_found": { "type": "integer", "minimum": 0 },
+        "poison_punched": { "type": "integer", "minimum": 0 },
+        "poison_controls": { "type": "array", "items": { "$ref": "#/$defs/code" } }
+      }
+    }
+  }
+}

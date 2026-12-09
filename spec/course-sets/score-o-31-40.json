@@ -1,0 +1,47 @@
+{
+  "spec_version": "0.1.0",
+  "id": "score-o-31-40",
+  "name": "Score-O 31-40",
+  "short_name": "Score",
+  "status": "agreed",
+  "builtin": true,
+  "description": "A Score-O course over all ten controls 31-40. Order does not matter; the score is the sum of points for distinct controls found.",
+  "sources": [
+    "OVERVIEW.md section 0 (built-in default course set 4)"
+  ],
+  "notes": [
+    "Every control is worth 1 point for now. The actual point values used on the current Score-O maps are an open question (spec README, Q4)."
+  ],
+  "event_controls": [31, 32, 33, 34, 35, 36, 37, 38, 39, 40],
+  "control_labels": {
+    "31": {"animal": "Lion", "emoji": "🦁"},
+    "32": {"animal": "Frog", "emoji": "🐸"},
+    "33": {"animal": "Dog", "emoji": "🐕"},
+    "34": {"animal": "Octopus", "emoji": "🐙"},
+    "35": {"animal": "Bee", "emoji": "🐝"},
+    "36": {"animal": "Bird", "emoji": "🐦"},
+    "37": {"animal": "Elephant", "emoji": "🐘"},
+    "38": {"animal": "Penguin", "emoji": "🐧"},
+    "39": {"animal": "Crab", "emoji": "🦀"},
+    "40": {"animal": "Sheep", "emoji": "🐑"}
+  },
+  "courses": [
+    {
+      "id": "score",
+      "name": "Score-O 31-40",
+      "type": "score",
+      "controls": [
+        {"code": 31, "points": 1},
+        {"code": 32, "points": 1},
+        {"code": 33, "points": 1},
+        {"code": 34, "points": 1},
+        {"code": 35, "points": 1},
+        {"code": 36, "points": 1},
+        {"code": 37, "points": 1},
+        {"code": 38, "points": 1},
+        {"code": 39, "points": 1},
+        {"code": 40, "points": 1}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+{
+  "spec_version": "0.1.0",
+  "topic": "start-finish",
+  "description": "Missing start or finish: happy face if the controls are right, plus a no-time note.",
+  "cases": [
+    {
+      "id": "missing-start",
+      "status": "agreed",
+      "description": "Lion correct but no start punch. Happy face, no race time, note no_time_missing_start.",
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": null,
+        "finish_time": "10:06:00",
+        "punches": [
+          {"code": 31, "time": "10:01:00"},
+          {"code": 33, "time": "10:02:00"},
+          {"code": 36, "time": "10:03:00"},
+          {"code": 38, "time": "10:04:00"},
+          {"code": 39, "time": "10:05:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/lion",
+        "verdict": "happy",
+        "labels": [],
+        "missing_controls": [],
+        "extra_controls": [],
+        "notes": ["no_time_missing_start"],
+        "race_time_seconds": null
+      }
+    },
+    {
+      "id": "missing-finish",
+      "status": "agreed",
+      "description": "Lion correct but no finish punch. Happy face, no race time, note no_time_missing_finish.",
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": null,
+        "punches": [
+          {"code": 31, "time": "10:01:00"},
+          {"code": 33, "time": "10:02:00"},
+          {"code": 36, "time": "10:03:00"},
+          {"code": 38, "time": "10:04:00"},
+          {"code": 39, "time": "10:05:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/lion",
+        "verdict": "happy",
+        "labels": [],
+        "missing_controls": [],
+        "extra_controls": [],
+        "notes": ["no_time_missing_finish"],
+        "race_time_seconds": null
+      }
+    },
+    {
+      "id": "missing-start-and-finish",
+      "status": "agreed",
+      "description": "Lion correct, neither start nor finish punched. Both notes.",
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": null,
+        "finish_time": null,
+        "punches": [
+          {"code": 31, "time": "10:01:00"},
+          {"code": 33, "time": "10:02:00"},
+          {"code": 36, "time": "10:03:00"},
+          {"code": 38, "time": "10:04:00"},
+          {"code": 39, "time": "10:05:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/lion",
+        "verdict": "happy",
+        "labels": [],
+        "missing_controls": [],
+        "extra_controls": [],
+        "notes": ["no_time_missing_start", "no_time_missing_finish"],
+        "race_time_seconds": null
+      }
+    },
+    {
+      "id": "missing-start-and-control",
+      "status": "agreed",
+      "description": "No start punch and 36 skipped. The no-time note does not change the verdict: sad because of the missing control.",
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": null,
+        "finish_time": "10:06:00",
+        "punches": [
+          {"code": 31, "time": "10:01:00"},
+          {"code": 33, "time": "10:02:00"},
+          {"code": 38, "time": "10:03:00"},
+          {"code": 39, "time": "10:04:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/lion",
+        "verdict": "sad",
+        "labels": ["missing"],
+        "missing_controls": [36],
+        "extra_controls": [],
+        "notes": ["no_time_missing_start"],
+        "race_time_seconds": null
+      }
+    },
+    {
+      "id": "race-time",
+      "status": "agreed",
+      "description": "Race time is finish minus start, in seconds: 10:00:00 to 10:23:45 is 1425.",
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:23:45",
+        "punches": [
+          {"code": 31, "time": "10:01:00"},
+          {"code": 33, "time": "10:05:00"},
+          {"code": 36, "time": "10:09:00"},
+          {"code": 38, "time": "10:13:00"},
+          {"code": 39, "time": "10:17:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/lion",
+        "verdict": "happy",
+        "labels": [],
+        "missing_controls": [],
+        "extra_controls": [],
+        "notes": [],
+        "race_time_seconds": 1425
+      }
+    },
+    {
+      "id": "check-and-clear-times-ignored",
+      "status": "agreed",
+      "description": "Check and clear times are recorded on the card but do not affect grading or race time.",
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:06:00",
+        "check_time": "09:58:10",
+        "clear_time": "09:58:00",
+        "punches": [
+          {"code": 31, "time": "10:01:00"},
+          {"code": 33, "time": "10:02:00"},
+          {"code": 36, "time": "10:03:00"},
+          {"code": 38, "time": "10:04:00"},
+          {"code": 39, "time": "10:05:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/lion",
+        "verdict": "happy",
+        "labels": [],
+        "missing_controls": [],
+        "extra_controls": [],
+        "notes": [],
+        "race_time_seconds": 360
+      }
+    },
+    {
+      "id": "finish-before-start",
+      "status": "proposed",
+      "description": "Finish time is earlier than start time (on an uncleared card, the finish slot can hold the finish from an earlier run when the child did not punch finish this time). Proposed: treat as a missing finish.",
+      "open_questions": ["Q12"],
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "09:20:00",
+        "punches": [
+          {"code": 31, "time": "10:01:00"},
+          {"code": 33, "time": "10:02:00"},
+          {"code": 36, "time": "10:03:00"},
+          {"code": 38, "time": "10:04:00"},
+          {"code": 39, "time": "10:05:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/lion",
+        "verdict": "happy",
+        "labels": [],
+        "missing_controls": [],
+        "extra_controls": [],
+        "notes": ["no_time_missing_finish"],
+        "race_time_seconds": null
+      }
+    },
+    {
+      "id": "missing-start-repeat-breaks-order",
+      "status": "proposed",
+      "description": "No start punch, and the child went back to 33 after 36. Without a start, each code is matched by its latest occurrence (31 36 33 38 39), which puts 33 after 36: shuffle. With a start punch the same run is happy (see repeat-earlier-control). This is a side effect of the latest-occurrence rule.",
+      "open_questions": ["Q10"],
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": null,
+        "finish_time": "10:07:00",
+        "punches": [
+          {"code": 31, "time": "10:01:00"},
+          {"code": 33, "time": "10:02:00"},
+          {"code": 36, "time": "10:03:00"},
+          {"code": 33, "time": "10:04:00"},
+          {"code": 38, "time": "10:05:00"},
+          {"code": 39, "time": "10:06:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/lion",
+        "verdict": "sad",
+        "labels": ["shuffle"],
+        "missing_controls": [],
+        "extra_controls": [],
+        "notes": ["no_time_missing_start"],
+        "race_time_seconds": null
+      }
+    },
+    {
+      "id": "start-after-every-punch",
+      "status": "proposed",
+      "description": "Start time is later than every punch (for example the child punched Start again at the end). The boundary rule drops every punch as an earlier run, so nothing is left to grade. Proposed: unknown course plus clear_your_card.",
+      "open_questions": ["Q13"],
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:30:00",
+        "finish_time": "10:31:00",
+        "punches": [
+          {"code": 31, "time": "10:01:00"},
+          {"code": 33, "time": "10:02:00"},
+          {"code": 36, "time": "10:03:00"},
+          {"code": 38, "time": "10:04:00"},
+          {"code": 39, "time": "10:05:00"}
+        ]
+      },
+      "expected": {
+        "course": "unknown",
+        "verdict": "neutral",
+        "labels": [],
+        "missing_controls": null,
+        "extra_controls": null,
+        "notes": ["clear_your_card"],
+        "race_time_seconds": 60,
+        "dropped_punches": 5
+      }
+    }
+  ]
+}

@@ -1,0 +1,476 @@
+{
+  "spec_version": "0.1.0",
+  "topic": "course-detection",
+  "description": "Choosing the course: threshold, ties, several course sets, name collisions.",
+  "cases": [
+    {
+      "id": "below-threshold-two-punches",
+      "status": "agreed",
+      "description": "Only 31 and 40 punched. No course has at least half its controls in order: neutral face, unknown course.",
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:03:00",
+        "punches": [
+          {"code": 31, "time": "10:01:00"},
+          {"code": 40, "time": "10:02:00"}
+        ]
+      },
+      "expected": {
+        "course": "unknown",
+        "verdict": "neutral",
+        "labels": [],
+        "missing_controls": null,
+        "extra_controls": null,
+        "notes": [],
+        "race_time_seconds": 180
+      }
+    },
+    {
+      "id": "empty-card",
+      "status": "agreed",
+      "description": "No punches at all (start and finish only). Unknown course.",
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:02:00",
+        "punches": []
+      },
+      "expected": {
+        "course": "unknown",
+        "verdict": "neutral",
+        "labels": [],
+        "missing_controls": null,
+        "extra_controls": null,
+        "notes": [],
+        "race_time_seconds": 120
+      }
+    },
+    {
+      "id": "wrong-block",
+      "status": "agreed",
+      "description": "Punches on 41-50 with only New Animal-O (31-40) enabled. Nothing matches: unknown.",
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:06:00",
+        "punches": [
+          {"code": 41, "time": "10:01:00"},
+          {"code": 43, "time": "10:02:00"},
+          {"code": 46, "time": "10:03:00"},
+          {"code": 48, "time": "10:04:00"},
+          {"code": 49, "time": "10:05:00"}
+        ]
+      },
+      "expected": {
+        "course": "unknown",
+        "verdict": "neutral",
+        "labels": [],
+        "missing_controls": null,
+        "extra_controls": null,
+        "notes": [],
+        "race_time_seconds": 360
+      }
+    },
+    {
+      "id": "exactly-half-of-ten",
+      "status": "agreed",
+      "description": "Sheep with only 40 36 34 32 33 punched: 5 of 10 in order, exactly the 0.5 threshold, and no other course reaches half. Sheep detected, sad, missing five.",
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:06:00",
+        "punches": [
+          {"code": 40, "time": "10:01:00"},
+          {"code": 36, "time": "10:02:00"},
+          {"code": 34, "time": "10:03:00"},
+          {"code": 32, "time": "10:04:00"},
+          {"code": 33, "time": "10:05:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/sheep",
+        "verdict": "sad",
+        "labels": ["missing"],
+        "missing_controls": [31, 35, 37, 38, 39],
+        "extra_controls": [],
+        "notes": [],
+        "race_time_seconds": 360,
+        "found_in_order": 5
+      }
+    },
+    {
+      "id": "threshold-parameter-lowered",
+      "status": "agreed",
+      "description": "31 33 only. With the default min_match_fraction 0.5 this is unknown (2 of 5). With min_match_fraction 0.4 it is Lion with three missing.",
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:03:00",
+        "params": {
+          "min_match_fraction": 0.4
+        },
+        "punches": [
+          {"code": 31, "time": "10:01:00"},
+          {"code": 33, "time": "10:02:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/lion",
+        "verdict": "sad",
+        "labels": ["missing"],
+        "missing_controls": [36, 38, 39],
+        "extra_controls": [],
+        "notes": [],
+        "race_time_seconds": 180,
+        "found_in_order": 2
+      }
+    },
+    {
+      "id": "threshold-default-same-punches",
+      "status": "agreed",
+      "description": "Same punches as threshold-parameter-lowered (31 33) with the default threshold: unknown.",
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:03:00",
+        "punches": [
+          {"code": 31, "time": "10:01:00"},
+          {"code": 33, "time": "10:02:00"}
+        ]
+      },
+      "expected": {
+        "course": "unknown",
+        "verdict": "neutral",
+        "labels": [],
+        "missing_controls": null,
+        "extra_controls": null,
+        "notes": [],
+        "race_time_seconds": 180
+      }
+    },
+    {
+      "id": "tie-lion-or-dog",
+      "status": "proposed",
+      "description": "31 33 38 34 matches Lion (31 33 38) and Dog (33 38 34) equally: 3 of 5 in order each, same length. Proposed: neutral face, unknown course, ambiguous note with both candidates (\"Lion or Dog?\"), organizer picks from the dropdown.",
+      "open_questions": ["Q6"],
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:05:00",
+        "punches": [
+          {"code": 31, "time": "10:01:00"},
+          {"code": 33, "time": "10:02:00"},
+          {"code": 38, "time": "10:03:00"},
+          {"code": 34, "time": "10:04:00"}
+        ]
+      },
+      "expected": {
+        "course": "unknown",
+        "verdict": "neutral",
+        "labels": [],
+        "missing_controls": null,
+        "extra_controls": null,
+        "notes": ["ambiguous"],
+        "race_time_seconds": 300,
+        "candidates": ["animal-o-new/lion", "animal-o-new/dog"]
+      }
+    },
+    {
+      "id": "two-complete-courses-on-one-card",
+      "status": "proposed",
+      "description": "Lion and Dog both complete after the start (child ran two courses without punching Start again). Both are complete and the same length. Proposed: ambiguous, like any other tie.",
+      "open_questions": ["Q6", "Q15"],
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:15:00",
+        "punches": [
+          {"code": 31, "time": "10:01:00"},
+          {"code": 33, "time": "10:02:00"},
+          {"code": 36, "time": "10:03:00"},
+          {"code": 38, "time": "10:04:00"},
+          {"code": 39, "time": "10:05:00"},
+          {"code": 33, "time": "10:10:00"},
+          {"code": 32, "time": "10:11:00"},
+          {"code": 40, "time": "10:12:00"},
+          {"code": 38, "time": "10:13:00"},
+          {"code": 34, "time": "10:14:00"}
+        ]
+      },
+      "expected": {
+        "course": "unknown",
+        "verdict": "neutral",
+        "labels": [],
+        "missing_controls": null,
+        "extra_controls": null,
+        "notes": ["ambiguous"],
+        "race_time_seconds": 900,
+        "candidates": ["animal-o-new/lion", "animal-o-new/dog"]
+      }
+    },
+    {
+      "id": "prefer-longer-complete-course",
+      "status": "agreed",
+      "description": "Old 10 Lion (31-40 in order) also contains New Lion (31 33 36 38 39) and Old 5 Frog in order. All three are complete; the longest complete course wins.",
+      "input": {
+        "course_sets": ["animal-o-new", "animal-o-old"],
+        "start_time": "10:00:00",
+        "finish_time": "10:11:00",
+        "punches": [
+          {"code": 31, "time": "10:01:00"},
+          {"code": 32, "time": "10:02:00"},
+          {"code": 33, "time": "10:03:00"},
+          {"code": 34, "time": "10:04:00"},
+          {"code": 35, "time": "10:05:00"},
+          {"code": 36, "time": "10:06:00"},
+          {"code": 37, "time": "10:07:00"},
+          {"code": 38, "time": "10:08:00"},
+          {"code": 39, "time": "10:09:00"},
+          {"code": 40, "time": "10:10:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-old/lion-10-31",
+        "verdict": "happy",
+        "labels": [],
+        "missing_controls": [],
+        "extra_controls": [],
+        "notes": [],
+        "race_time_seconds": 660,
+        "display_name": "Old: Lion"
+      }
+    },
+    {
+      "id": "name-collision-new-lion",
+      "status": "agreed",
+      "description": "Both Animal-O sets enabled; the child ran New Lion. Old 5 Lion (31 33 35 38 34) shares only 31 33 38 in order. Result is New Lion, shown with the set name.",
+      "input": {
+        "course_sets": ["animal-o-new", "animal-o-old"],
+        "start_time": "10:00:00",
+        "finish_time": "10:06:00",
+        "punches": [
+          {"code": 31, "time": "10:01:00"},
+          {"code": 33, "time": "10:02:00"},
+          {"code": 36, "time": "10:03:00"},
+          {"code": 38, "time": "10:04:00"},
+          {"code": 39, "time": "10:05:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/lion",
+        "verdict": "happy",
+        "labels": [],
+        "missing_controls": [],
+        "extra_controls": [],
+        "notes": [],
+        "race_time_seconds": 360,
+        "display_name": "New: Lion"
+      }
+    },
+    {
+      "id": "name-collision-old-lion",
+      "status": "agreed",
+      "description": "Both Animal-O sets enabled; the child ran Old 5 Lion (31 33 35 38 34).",
+      "input": {
+        "course_sets": ["animal-o-new", "animal-o-old"],
+        "start_time": "10:00:00",
+        "finish_time": "10:06:00",
+        "punches": [
+          {"code": 31, "time": "10:01:00"},
+          {"code": 33, "time": "10:02:00"},
+          {"code": 35, "time": "10:03:00"},
+          {"code": 38, "time": "10:04:00"},
+          {"code": 34, "time": "10:05:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-old/lion-5-31",
+        "verdict": "happy",
+        "labels": [],
+        "missing_controls": [],
+        "extra_controls": [],
+        "notes": [],
+        "race_time_seconds": 360,
+        "display_name": "Old: Lion"
+      }
+    },
+    {
+      "id": "old-set-41-50-block",
+      "status": "agreed",
+      "description": "Old Animal-O only, child ran Lion 5 on the 41-50 block.",
+      "input": {
+        "course_sets": ["animal-o-old"],
+        "start_time": "10:00:00",
+        "finish_time": "10:06:00",
+        "punches": [
+          {"code": 41, "time": "10:01:00"},
+          {"code": 43, "time": "10:02:00"},
+          {"code": 45, "time": "10:03:00"},
+          {"code": 48, "time": "10:04:00"},
+          {"code": 44, "time": "10:05:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-old/lion-5-41",
+        "verdict": "happy",
+        "labels": [],
+        "missing_controls": [],
+        "extra_controls": [],
+        "notes": [],
+        "race_time_seconds": 360
+      }
+    },
+    {
+      "id": "set-disabled-changes-result",
+      "status": "agreed",
+      "description": "Child ran Old 5 Turtle (39 33 31 37 36) but only New Animal-O is enabled. The best match is New Crab (39 31 37, 3 of 5): sad, missing 32 and 35, extras 33 and 36. Shows why the right sets must be switched on.",
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:06:00",
+        "punches": [
+          {"code": 39, "time": "10:01:00"},
+          {"code": 33, "time": "10:02:00"},
+          {"code": 31, "time": "10:03:00"},
+          {"code": 37, "time": "10:04:00"},
+          {"code": 36, "time": "10:05:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/crab",
+        "verdict": "sad",
+        "labels": ["missing"],
+        "missing_controls": [32, 35],
+        "extra_controls": [33, 36],
+        "notes": [],
+        "race_time_seconds": 360,
+        "found_in_order": 3
+      }
+    },
+    {
+      "id": "set-disabled-natural-tie",
+      "status": "proposed",
+      "description": "Child ran Old 5 Lion (31 33 35 38 34) but only New Animal-O is enabled. New Lion (31 33 38) and New Dog (33 38 34) tie at 3 of 5: ambiguous.",
+      "open_questions": ["Q6"],
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:06:00",
+        "punches": [
+          {"code": 31, "time": "10:01:00"},
+          {"code": 33, "time": "10:02:00"},
+          {"code": 35, "time": "10:03:00"},
+          {"code": 38, "time": "10:04:00"},
+          {"code": 34, "time": "10:05:00"}
+        ]
+      },
+      "expected": {
+        "course": "unknown",
+        "verdict": "neutral",
+        "labels": [],
+        "missing_controls": null,
+        "extra_controls": null,
+        "notes": ["ambiguous"],
+        "race_time_seconds": 360,
+        "candidates": ["animal-o-new/lion", "animal-o-new/dog"]
+      }
+    },
+    {
+      "id": "old-ten-graded-against-new",
+      "status": "proposed",
+      "description": "Child ran Old 10 Frog (32 34 36 38 40 31 33 35 37 39) with only New Animal-O enabled. Every control of New Sheep was punched, but only 6 in Sheep's order: graded as Sheep, shuffle. Sheep (6 of 10) ties on fraction with five 5-control courses (3 of 5 each) and wins on more controls found in order.",
+      "open_questions": ["Q21"],
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:11:00",
+        "punches": [
+          {"code": 32, "time": "10:01:00"},
+          {"code": 34, "time": "10:02:00"},
+          {"code": 36, "time": "10:03:00"},
+          {"code": 38, "time": "10:04:00"},
+          {"code": 40, "time": "10:05:00"},
+          {"code": 31, "time": "10:06:00"},
+          {"code": 33, "time": "10:07:00"},
+          {"code": 35, "time": "10:08:00"},
+          {"code": 37, "time": "10:09:00"},
+          {"code": 39, "time": "10:10:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/sheep",
+        "verdict": "sad",
+        "labels": ["shuffle"],
+        "missing_controls": [],
+        "extra_controls": [],
+        "notes": [],
+        "race_time_seconds": 660,
+        "found_in_order": 6
+      }
+    },
+    {
+      "id": "ranking-fraction-tie-broken-by-found",
+      "status": "proposed",
+      "description": "Frog with 35 and 36 skipped (32 40 39 38 34 37 31 33). Frog has 8 of 10 in order and Dog has 4 of 5 (32 40 38 34): both 0.8. Proposed tie-break: more controls found in order, so Frog. (NGZ today picks the course with the fewest missing controls, which would be Dog.)",
+      "open_questions": ["Q21"],
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:09:00",
+        "punches": [
+          {"code": 32, "time": "10:01:00"},
+          {"code": 40, "time": "10:02:00"},
+          {"code": 39, "time": "10:03:00"},
+          {"code": 38, "time": "10:04:00"},
+          {"code": 34, "time": "10:05:00"},
+          {"code": 37, "time": "10:06:00"},
+          {"code": 31, "time": "10:07:00"},
+          {"code": 33, "time": "10:08:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/frog",
+        "verdict": "sad",
+        "labels": ["missing"],
+        "missing_controls": [35, 36],
+        "extra_controls": [],
+        "notes": [],
+        "race_time_seconds": 540,
+        "found_in_order": 8
+      }
+    },
+    {
+      "id": "inline-and-score-both-complete",
+      "status": "proposed",
+      "description": "New Animal-O and Score-O 31-40 both enabled; the child ran Sheep, which visits all ten controls, so Sheep and the Score-O course are both complete and both 10 long. Proposed: prefer the inline course.",
+      "open_questions": ["Q8"],
+      "input": {
+        "course_sets": ["animal-o-new", "score-o-31-40"],
+        "start_time": "10:00:00",
+        "finish_time": "10:11:00",
+        "punches": [
+          {"code": 40, "time": "10:01:00"},
+          {"code": 36, "time": "10:02:00"},
+          {"code": 34, "time": "10:03:00"},
+          {"code": 31, "time": "10:04:00"},
+          {"code": 32, "time": "10:05:00"},
+          {"code": 33, "time": "10:06:00"},
+          {"code": 35, "time": "10:07:00"},
+          {"code": 37, "time": "10:08:00"},
+          {"code": 38, "time": "10:09:00"},
+          {"code": 39, "time": "10:10:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/sheep",
+        "verdict": "happy",
+        "labels": [],
+        "missing_controls": [],
+        "extra_controls": [],
+        "notes": [],
+        "race_time_seconds": 660
+      }
+    }
+  ]
+}

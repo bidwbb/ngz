@@ -1,0 +1,250 @@
+{
+  "spec_version": "0.1.0",
+  "topic": "inline-basic",
+  "description": "Inline courses: clean runs and missing controls.",
+  "cases": [
+    {
+      "id": "inline-perfect-lion",
+      "status": "agreed",
+      "description": "Lion (5 controls) punched exactly, with start and finish.",
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:06:00",
+        "punches": [
+          {"code": 31, "time": "10:01:00"},
+          {"code": 33, "time": "10:02:00"},
+          {"code": 36, "time": "10:03:00"},
+          {"code": 38, "time": "10:04:00"},
+          {"code": 39, "time": "10:05:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/lion",
+        "verdict": "happy",
+        "labels": [],
+        "missing_controls": [],
+        "extra_controls": [],
+        "notes": [],
+        "race_time_seconds": 360,
+        "found_in_order": 5
+      }
+    },
+    {
+      "id": "inline-perfect-sheep",
+      "status": "agreed",
+      "description": "Sheep (10 controls) punched exactly.",
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:11:00",
+        "punches": [
+          {"code": 40, "time": "10:01:00"},
+          {"code": 36, "time": "10:02:00"},
+          {"code": 34, "time": "10:03:00"},
+          {"code": 31, "time": "10:04:00"},
+          {"code": 32, "time": "10:05:00"},
+          {"code": 33, "time": "10:06:00"},
+          {"code": 35, "time": "10:07:00"},
+          {"code": 37, "time": "10:08:00"},
+          {"code": 38, "time": "10:09:00"},
+          {"code": 39, "time": "10:10:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/sheep",
+        "verdict": "happy",
+        "labels": [],
+        "missing_controls": [],
+        "extra_controls": [],
+        "notes": [],
+        "race_time_seconds": 660,
+        "found_in_order": 10
+      }
+    },
+    {
+      "id": "inline-perfect-bird",
+      "status": "agreed",
+      "description": "Bird / Blue Jay punched exactly. The course id is \"bird\"; \"Blue Jay\" is an alias (see open question Q1).",
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:06:00",
+        "punches": [
+          {"code": 36, "time": "10:01:00"},
+          {"code": 34, "time": "10:02:00"},
+          {"code": 31, "time": "10:03:00"},
+          {"code": 38, "time": "10:04:00"},
+          {"code": 37, "time": "10:05:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/bird",
+        "verdict": "happy",
+        "labels": [],
+        "missing_controls": [],
+        "extra_controls": [],
+        "notes": [],
+        "race_time_seconds": 360
+      }
+    },
+    {
+      "id": "inline-missing-one",
+      "status": "agreed",
+      "description": "Lion with control 36 skipped. Sad face, label missing.",
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:05:00",
+        "punches": [
+          {"code": 31, "time": "10:01:00"},
+          {"code": 33, "time": "10:02:00"},
+          {"code": 38, "time": "10:03:00"},
+          {"code": 39, "time": "10:04:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/lion",
+        "verdict": "sad",
+        "labels": ["missing"],
+        "missing_controls": [36],
+        "extra_controls": [],
+        "notes": [],
+        "race_time_seconds": 300,
+        "found_in_order": 4
+      }
+    },
+    {
+      "id": "inline-missing-two-at-threshold",
+      "status": "agreed",
+      "description": "Lion with 33 and 36 skipped: 3 of 5 found in order, which is at least half, so Lion is still detected.",
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:04:00",
+        "punches": [
+          {"code": 31, "time": "10:01:00"},
+          {"code": 38, "time": "10:02:00"},
+          {"code": 39, "time": "10:03:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/lion",
+        "verdict": "sad",
+        "labels": ["missing"],
+        "missing_controls": [33, 36],
+        "extra_controls": [],
+        "notes": [],
+        "race_time_seconds": 240,
+        "found_in_order": 3
+      }
+    },
+    {
+      "id": "inline-missing-last",
+      "status": "agreed",
+      "description": "Lion with the last control (39) skipped.",
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:05:00",
+        "punches": [
+          {"code": 31, "time": "10:01:00"},
+          {"code": 33, "time": "10:02:00"},
+          {"code": 36, "time": "10:03:00"},
+          {"code": 38, "time": "10:04:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/lion",
+        "verdict": "sad",
+        "labels": ["missing"],
+        "missing_controls": [39],
+        "extra_controls": [],
+        "notes": [],
+        "race_time_seconds": 300
+      }
+    },
+    {
+      "id": "inline-missing-first",
+      "status": "agreed",
+      "description": "Lion with the first control (31) skipped.",
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:05:00",
+        "punches": [
+          {"code": 33, "time": "10:01:00"},
+          {"code": 36, "time": "10:02:00"},
+          {"code": 38, "time": "10:03:00"},
+          {"code": 39, "time": "10:04:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/lion",
+        "verdict": "sad",
+        "labels": ["missing"],
+        "missing_controls": [31],
+        "extra_controls": [],
+        "notes": [],
+        "race_time_seconds": 300
+      }
+    },
+    {
+      "id": "inline-wrong-control-instead",
+      "status": "agreed",
+      "description": "Lion where the child punched 35 instead of 36. 36 is missing and 35 is shown as an extra.",
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:06:00",
+        "punches": [
+          {"code": 31, "time": "10:01:00"},
+          {"code": 33, "time": "10:02:00"},
+          {"code": 35, "time": "10:03:00"},
+          {"code": 38, "time": "10:04:00"},
+          {"code": 39, "time": "10:05:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/lion",
+        "verdict": "sad",
+        "labels": ["missing"],
+        "missing_controls": [36],
+        "extra_controls": [35],
+        "notes": [],
+        "race_time_seconds": 360
+      }
+    },
+    {
+      "id": "inline-ten-missing-one",
+      "status": "agreed",
+      "description": "Frog (10 controls) with 35 skipped. Frog has 9 of 10 in order; the next best (Dog) has 4 of 5.",
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:10:00",
+        "punches": [
+          {"code": 32, "time": "10:01:00"},
+          {"code": 40, "time": "10:02:00"},
+          {"code": 39, "time": "10:03:00"},
+          {"code": 38, "time": "10:04:00"},
+          {"code": 34, "time": "10:05:00"},
+          {"code": 36, "time": "10:06:00"},
+          {"code": 37, "time": "10:07:00"},
+          {"code": 31, "time": "10:08:00"},
+          {"code": 33, "time": "10:09:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/frog",
+        "verdict": "sad",
+        "labels": ["missing"],
+        "missing_controls": [35],
+        "extra_controls": [],
+        "notes": [],
+        "race_time_seconds": 600,
+        "found_in_order": 9
+      }
+    }
+  ]
+}

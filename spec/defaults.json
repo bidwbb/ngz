@@ -1,0 +1,7 @@
+{
+  "spec_version": "0.1.0",
+  "params": {
+    "start_tolerance_seconds": 300,
+    "min_match_fraction": 0.5
+  }
+}

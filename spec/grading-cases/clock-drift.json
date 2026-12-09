@@ -1,0 +1,194 @@
+{
+  "spec_version": "0.1.0",
+  "topic": "clock-drift",
+  "description": "Station clocks out of sync: card order decides correctness; time is used once to find the run boundary.",
+  "cases": [
+    {
+      "id": "control-clock-behind-start-within-tolerance",
+      "status": "agreed",
+      "description": "First control's clock is 2 minutes behind the start clock (31 stamped 09:59:00, start 10:00:00). It is inside the 300 s tolerance, so it is the boundary and is kept. Happy, no clear_your_card. (NGZ today drops this punch.)",
+      "open_questions": ["Q18"],
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:06:00",
+        "punches": [
+          {"code": 31, "time": "09:59:00"},
+          {"code": 33, "time": "10:02:00"},
+          {"code": 36, "time": "10:03:00"},
+          {"code": 38, "time": "10:04:00"},
+          {"code": 39, "time": "10:05:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/lion",
+        "verdict": "happy",
+        "labels": [],
+        "missing_controls": [],
+        "extra_controls": [],
+        "notes": [],
+        "race_time_seconds": 360,
+        "dropped_punches": 0
+      }
+    },
+    {
+      "id": "control-clock-far-behind-start",
+      "status": "agreed",
+      "description": "First control's clock is 20 minutes behind (31 stamped 09:41:00). It looks like an earlier run, so it is dropped: Lion misses 31 and the clear_your_card note appears even though the card was cleared. This is the known cost of using time for the boundary.",
+      "open_questions": ["Q20"],
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:06:00",
+        "punches": [
+          {"code": 31, "time": "09:41:00"},
+          {"code": 33, "time": "10:02:00"},
+          {"code": 36, "time": "10:03:00"},
+          {"code": 38, "time": "10:04:00"},
+          {"code": 39, "time": "10:05:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/lion",
+        "verdict": "sad",
+        "labels": ["missing"],
+        "missing_controls": [31],
+        "extra_controls": [],
+        "notes": ["clear_your_card"],
+        "race_time_seconds": 360,
+        "dropped_punches": 1
+      }
+    },
+    {
+      "id": "middle-control-far-behind",
+      "status": "agreed",
+      "description": "A control after the boundary has a clock 30 minutes behind (33 stamped 09:32:00). Time is only used to find the boundary, so 33 is kept. Happy, plus clocks_out_of_sync because the timestamps go backwards in card order.",
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:06:00",
+        "punches": [
+          {"code": 31, "time": "10:01:00"},
+          {"code": 33, "time": "09:32:00"},
+          {"code": 36, "time": "10:03:00"},
+          {"code": 38, "time": "10:04:00"},
+          {"code": 39, "time": "10:05:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/lion",
+        "verdict": "happy",
+        "labels": [],
+        "missing_controls": [],
+        "extra_controls": [],
+        "notes": ["clocks_out_of_sync"],
+        "race_time_seconds": 360
+      }
+    },
+    {
+      "id": "control-clock-ahead-of-finish",
+      "status": "agreed",
+      "description": "A middle control's clock is ahead of the finish clock (36 stamped 10:40:00, finish 10:06:00). Finish never trims punches, so it is kept. Happy, plus clocks_out_of_sync.",
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:06:00",
+        "punches": [
+          {"code": 31, "time": "10:01:00"},
+          {"code": 33, "time": "10:02:00"},
+          {"code": 36, "time": "10:40:00"},
+          {"code": 38, "time": "10:04:00"},
+          {"code": 39, "time": "10:05:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/lion",
+        "verdict": "happy",
+        "labels": [],
+        "missing_controls": [],
+        "extra_controls": [],
+        "notes": ["clocks_out_of_sync"],
+        "race_time_seconds": 360
+      }
+    },
+    {
+      "id": "last-control-ahead-of-finish",
+      "status": "proposed",
+      "description": "The last control's clock is ahead of the finish clock (39 stamped 10:20:00, finish 10:06:00). Kept. Punch timestamps are still increasing in card order, so under the proposed rule (compare punches with each other only) there is no clocks_out_of_sync note. Whether start and finish times should be part of that comparison is open (Q11).",
+      "open_questions": ["Q11"],
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:06:00",
+        "punches": [
+          {"code": 31, "time": "10:01:00"},
+          {"code": 33, "time": "10:02:00"},
+          {"code": 36, "time": "10:03:00"},
+          {"code": 38, "time": "10:04:00"},
+          {"code": 39, "time": "10:20:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/lion",
+        "verdict": "happy",
+        "labels": [],
+        "missing_controls": [],
+        "extra_controls": [],
+        "notes": [],
+        "race_time_seconds": 360
+      }
+    },
+    {
+      "id": "timestamps-swapped-order-correct",
+      "status": "agreed",
+      "description": "Card order is exactly Lion, but the timestamps of 33 and 36 are reversed (two stations' clocks disagree). Still happy; clocks_out_of_sync note for the organizer.",
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:06:00",
+        "punches": [
+          {"code": 31, "time": "10:01:00"},
+          {"code": 33, "time": "10:03:30"},
+          {"code": 36, "time": "10:03:00"},
+          {"code": 38, "time": "10:04:00"},
+          {"code": 39, "time": "10:05:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/lion",
+        "verdict": "happy",
+        "labels": [],
+        "missing_controls": [],
+        "extra_controls": [],
+        "notes": ["clocks_out_of_sync"],
+        "race_time_seconds": 360
+      }
+    },
+    {
+      "id": "timestamps-cannot-fix-wrong-order",
+      "status": "agreed",
+      "description": "Card order is 31 36 33 38 39 (wrong), and the timestamps would put them in the right order if sorted. Card order wins: shuffle, sad, plus clocks_out_of_sync.",
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:06:00",
+        "punches": [
+          {"code": 31, "time": "10:01:00"},
+          {"code": 36, "time": "10:03:00"},
+          {"code": 33, "time": "10:02:00"},
+          {"code": 38, "time": "10:04:00"},
+          {"code": 39, "time": "10:05:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/lion",
+        "verdict": "sad",
+        "labels": ["shuffle"],
+        "missing_controls": [],
+        "extra_controls": [],
+        "notes": ["clocks_out_of_sync"],
+        "race_time_seconds": 360
+      }
+    }
+  ]
+}

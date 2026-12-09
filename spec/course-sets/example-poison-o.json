@@ -1,0 +1,33 @@
+{
+  "spec_version": "0.1.0",
+  "id": "example-poison-o",
+  "name": "Example: Poison-O",
+  "short_name": "Poison",
+  "status": "example",
+  "builtin": false,
+  "description": "Test fixture, not a real course set. Two Poison-O maps on controls 31-40: each map's safe controls are the odd or the even codes, and every other control in the event is poison.",
+  "sources": [
+    "OVERVIEW.md section 0 (Poison-O as defined in the curriculum)"
+  ],
+  "notes": [
+    "Poison controls are not listed per course here: they are derived as event_controls minus the course's safe controls. A course may instead list them explicitly in settings.poison_controls."
+  ],
+  "event_controls": [31, 32, 33, 34, 35, 36, 37, 38, 39, 40],
+  "courses": [
+    {
+      "id": "odd",
+      "name": "Poison-O Odd",
+      "type": "poison",
+      "controls": [31, 33, 35, 37, 39]
+    },
+    {
+      "id": "even",
+      "name": "Poison-O Even",
+      "type": "poison",
+      "controls": [32, 34, 36, 38, 40],
+      "settings": {
+        "poison_controls": [31, 33, 35, 37, 39]
+      }
+    }
+  ]
+}

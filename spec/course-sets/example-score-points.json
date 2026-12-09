@@ -1,0 +1,33 @@
+{
+  "spec_version": "0.1.0",
+  "id": "example-score-points",
+  "name": "Example: Score-O with point values",
+  "short_name": "Points",
+  "status": "example",
+  "builtin": false,
+  "description": "Test fixture, not a real course set. A Score-O course on 31-40 where controls carry different point values, to test point sums.",
+  "sources": [],
+  "notes": [
+    "Point values are invented for testing: 31-34 are 1 point, 35-37 are 2 points, 38-39 are 3 points, 40 is 5 points (total 21)."
+  ],
+  "event_controls": [31, 32, 33, 34, 35, 36, 37, 38, 39, 40],
+  "courses": [
+    {
+      "id": "score-points",
+      "name": "Score-O with points",
+      "type": "score",
+      "controls": [
+        {"code": 31, "points": 1},
+        {"code": 32, "points": 1},
+        {"code": 33, "points": 1},
+        {"code": 34, "points": 1},
+        {"code": 35, "points": 2},
+        {"code": 36, "points": 2},
+        {"code": 37, "points": 2},
+        {"code": 38, "points": 3},
+        {"code": 39, "points": 3},
+        {"code": 40, "points": 5}
+      ]
+    }
+  ]
+}

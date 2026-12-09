@@ -1,0 +1,230 @@
+{
+  "spec_version": "0.1.0",
+  "topic": "order-shuffle-backwards",
+  "description": "Wrong order on an inline course: shuffle and backwards labels.",
+  "cases": [
+    {
+      "id": "shuffle-adjacent-swap",
+      "status": "agreed",
+      "description": "Lion with 33 and 36 swapped. Every control found but not in order: sad, label shuffle, nothing missing.",
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:06:00",
+        "punches": [
+          {"code": 31, "time": "10:01:00"},
+          {"code": 36, "time": "10:02:00"},
+          {"code": 33, "time": "10:03:00"},
+          {"code": 38, "time": "10:04:00"},
+          {"code": 39, "time": "10:05:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/lion",
+        "verdict": "sad",
+        "labels": ["shuffle"],
+        "missing_controls": [],
+        "extra_controls": [],
+        "notes": [],
+        "race_time_seconds": 360,
+        "found_in_order": 4
+      }
+    },
+    {
+      "id": "shuffle-with-extra",
+      "status": "agreed",
+      "description": "Lion with 33 and 36 swapped plus an extra 40. Still shuffle; 40 listed as extra.",
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:07:00",
+        "punches": [
+          {"code": 31, "time": "10:01:00"},
+          {"code": 36, "time": "10:02:00"},
+          {"code": 33, "time": "10:03:00"},
+          {"code": 40, "time": "10:04:00"},
+          {"code": 38, "time": "10:05:00"},
+          {"code": 39, "time": "10:06:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/lion",
+        "verdict": "sad",
+        "labels": ["shuffle"],
+        "missing_controls": [],
+        "extra_controls": [40],
+        "notes": [],
+        "race_time_seconds": 420
+      }
+    },
+    {
+      "id": "shuffle-ten",
+      "status": "agreed",
+      "description": "Penguin with 35 and 36 swapped.",
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:11:00",
+        "punches": [
+          {"code": 38, "time": "10:01:00"},
+          {"code": 39, "time": "10:02:00"},
+          {"code": 32, "time": "10:03:00"},
+          {"code": 34, "time": "10:04:00"},
+          {"code": 36, "time": "10:05:00"},
+          {"code": 35, "time": "10:06:00"},
+          {"code": 37, "time": "10:07:00"},
+          {"code": 33, "time": "10:08:00"},
+          {"code": 31, "time": "10:09:00"},
+          {"code": 40, "time": "10:10:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/penguin",
+        "verdict": "sad",
+        "labels": ["shuffle"],
+        "missing_controls": [],
+        "extra_controls": [],
+        "notes": [],
+        "race_time_seconds": 660,
+        "found_in_order": 9
+      }
+    },
+    {
+      "id": "shuffle-last-two",
+      "status": "agreed",
+      "description": "Lion with the last two controls swapped (39 before 38).",
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:06:00",
+        "punches": [
+          {"code": 31, "time": "10:01:00"},
+          {"code": 33, "time": "10:02:00"},
+          {"code": 36, "time": "10:03:00"},
+          {"code": 39, "time": "10:04:00"},
+          {"code": 38, "time": "10:05:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/lion",
+        "verdict": "sad",
+        "labels": ["shuffle"],
+        "missing_controls": [],
+        "extra_controls": [],
+        "notes": [],
+        "race_time_seconds": 360
+      }
+    },
+    {
+      "id": "backwards-lion",
+      "status": "agreed",
+      "description": "Lion done in exact reverse. No course matches forwards, Lion matches in reverse: sad, label backwards (\"You did Lion backwards!\").",
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:06:00",
+        "punches": [
+          {"code": 39, "time": "10:01:00"},
+          {"code": 38, "time": "10:02:00"},
+          {"code": 36, "time": "10:03:00"},
+          {"code": 33, "time": "10:04:00"},
+          {"code": 31, "time": "10:05:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/lion",
+        "verdict": "sad",
+        "labels": ["backwards"],
+        "missing_controls": [],
+        "extra_controls": [],
+        "notes": [],
+        "race_time_seconds": 360,
+        "found_in_order": 1
+      }
+    },
+    {
+      "id": "backwards-sheep",
+      "status": "agreed",
+      "description": "Sheep (10 controls) done in exact reverse.",
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:11:00",
+        "punches": [
+          {"code": 39, "time": "10:01:00"},
+          {"code": 38, "time": "10:02:00"},
+          {"code": 37, "time": "10:03:00"},
+          {"code": 35, "time": "10:04:00"},
+          {"code": 33, "time": "10:05:00"},
+          {"code": 32, "time": "10:06:00"},
+          {"code": 31, "time": "10:07:00"},
+          {"code": 34, "time": "10:08:00"},
+          {"code": 36, "time": "10:09:00"},
+          {"code": 40, "time": "10:10:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/sheep",
+        "verdict": "sad",
+        "labels": ["backwards"],
+        "missing_controls": [],
+        "extra_controls": [],
+        "notes": [],
+        "race_time_seconds": 660
+      }
+    },
+    {
+      "id": "backwards-with-extra",
+      "status": "agreed",
+      "description": "Lion in reverse with an extra 35 in the middle. Extras do not stop a backwards match.",
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:07:00",
+        "punches": [
+          {"code": 39, "time": "10:01:00"},
+          {"code": 38, "time": "10:02:00"},
+          {"code": 35, "time": "10:03:00"},
+          {"code": 36, "time": "10:04:00"},
+          {"code": 33, "time": "10:05:00"},
+          {"code": 31, "time": "10:06:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/lion",
+        "verdict": "sad",
+        "labels": ["backwards"],
+        "missing_controls": [],
+        "extra_controls": [35],
+        "notes": [],
+        "race_time_seconds": 420
+      }
+    },
+    {
+      "id": "backwards-with-missing-control",
+      "status": "proposed",
+      "description": "Lion in reverse with 36 skipped. Not a complete reverse match, and no course reaches half in order, so the course is unknown. Whether a partial reverse run should still be labelled backwards is open (Q14).",
+      "open_questions": ["Q14"],
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:05:00",
+        "punches": [
+          {"code": 39, "time": "10:01:00"},
+          {"code": 38, "time": "10:02:00"},
+          {"code": 33, "time": "10:03:00"},
+          {"code": 31, "time": "10:04:00"}
+        ]
+      },
+      "expected": {
+        "course": "unknown",
+        "verdict": "neutral",
+        "labels": [],
+        "missing_controls": null,
+        "extra_controls": null,
+        "notes": [],
+        "race_time_seconds": 300
+      }
+    }
+  ]
+}

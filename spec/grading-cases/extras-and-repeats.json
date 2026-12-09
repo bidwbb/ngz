@@ -1,0 +1,202 @@
+{
+  "spec_version": "0.1.0",
+  "topic": "extras-and-repeats",
+  "description": "Extra and repeated punches never make an inline run fail (they may be shown).",
+  "cases": [
+    {
+      "id": "extra-one-in-middle",
+      "status": "agreed",
+      "description": "Lion with an extra punch at 34 between 33 and 36. Still happy; 34 listed as extra.",
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:07:00",
+        "punches": [
+          {"code": 31, "time": "10:01:00"},
+          {"code": 33, "time": "10:02:00"},
+          {"code": 34, "time": "10:03:00"},
+          {"code": 36, "time": "10:04:00"},
+          {"code": 38, "time": "10:05:00"},
+          {"code": 39, "time": "10:06:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/lion",
+        "verdict": "happy",
+        "labels": [],
+        "missing_controls": [],
+        "extra_controls": [34],
+        "notes": [],
+        "race_time_seconds": 420
+      }
+    },
+    {
+      "id": "extra-several-including-unknown-code",
+      "status": "agreed",
+      "description": "Lion with extras before, inside and after the course, including a code that is in no course set (55).",
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:10:00",
+        "punches": [
+          {"code": 40, "time": "10:01:00"},
+          {"code": 31, "time": "10:02:00"},
+          {"code": 33, "time": "10:03:00"},
+          {"code": 55, "time": "10:04:00"},
+          {"code": 36, "time": "10:05:00"},
+          {"code": 38, "time": "10:06:00"},
+          {"code": 32, "time": "10:07:00"},
+          {"code": 39, "time": "10:08:00"},
+          {"code": 40, "time": "10:09:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/lion",
+        "verdict": "happy",
+        "labels": [],
+        "missing_controls": [],
+        "extra_controls": [40, 55, 32],
+        "notes": [],
+        "race_time_seconds": 600
+      }
+    },
+    {
+      "id": "double-punch",
+      "status": "agreed",
+      "description": "Lion with 33 punched twice in a row (a double punch). Not an extra and not a failure.",
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:07:00",
+        "punches": [
+          {"code": 31, "time": "10:01:00"},
+          {"code": 33, "time": "10:02:00"},
+          {"code": 33, "time": "10:03:00"},
+          {"code": 36, "time": "10:04:00"},
+          {"code": 38, "time": "10:05:00"},
+          {"code": 39, "time": "10:06:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/lion",
+        "verdict": "happy",
+        "labels": [],
+        "missing_controls": [],
+        "extra_controls": [],
+        "notes": [],
+        "race_time_seconds": 420
+      }
+    },
+    {
+      "id": "repeat-earlier-control",
+      "status": "agreed",
+      "description": "Lion where the child went back to 33 after 36. The run still contains 31 33 36 38 39 in order, so it is happy.",
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:07:00",
+        "punches": [
+          {"code": 31, "time": "10:01:00"},
+          {"code": 33, "time": "10:02:00"},
+          {"code": 36, "time": "10:03:00"},
+          {"code": 33, "time": "10:04:00"},
+          {"code": 38, "time": "10:05:00"},
+          {"code": 39, "time": "10:06:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/lion",
+        "verdict": "happy",
+        "labels": [],
+        "missing_controls": [],
+        "extra_controls": [],
+        "notes": [],
+        "race_time_seconds": 420
+      }
+    },
+    {
+      "id": "repeat-every-control",
+      "status": "agreed",
+      "description": "Every Lion control punched twice in a row.",
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:11:00",
+        "punches": [
+          {"code": 31, "time": "10:01:00"},
+          {"code": 31, "time": "10:02:00"},
+          {"code": 33, "time": "10:03:00"},
+          {"code": 33, "time": "10:04:00"},
+          {"code": 36, "time": "10:05:00"},
+          {"code": 36, "time": "10:06:00"},
+          {"code": 38, "time": "10:07:00"},
+          {"code": 38, "time": "10:08:00"},
+          {"code": 39, "time": "10:09:00"},
+          {"code": 39, "time": "10:10:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/lion",
+        "verdict": "happy",
+        "labels": [],
+        "missing_controls": [],
+        "extra_controls": [],
+        "notes": [],
+        "race_time_seconds": 660
+      }
+    },
+    {
+      "id": "double-punch-and-missing",
+      "status": "agreed",
+      "description": "Double punch at 31 and 36 skipped. Sad because 36 is missing, not because of the double punch.",
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:06:00",
+        "punches": [
+          {"code": 31, "time": "10:01:00"},
+          {"code": 31, "time": "10:02:00"},
+          {"code": 33, "time": "10:03:00"},
+          {"code": 38, "time": "10:04:00"},
+          {"code": 39, "time": "10:05:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/lion",
+        "verdict": "sad",
+        "labels": ["missing"],
+        "missing_controls": [36],
+        "extra_controls": [],
+        "notes": [],
+        "race_time_seconds": 360
+      }
+    },
+    {
+      "id": "extra-from-other-block",
+      "status": "agreed",
+      "description": "Lion with an extra punch at 45, a code from the 41-50 block that no enabled set uses.",
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:07:00",
+        "punches": [
+          {"code": 31, "time": "10:01:00"},
+          {"code": 33, "time": "10:02:00"},
+          {"code": 45, "time": "10:03:00"},
+          {"code": 36, "time": "10:04:00"},
+          {"code": 38, "time": "10:05:00"},
+          {"code": 39, "time": "10:06:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/lion",
+        "verdict": "happy",
+        "labels": [],
+        "missing_controls": [],
+        "extra_controls": [45],
+        "notes": [],
+        "race_time_seconds": 420
+      }
+    }
+  ]
+}

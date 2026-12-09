@@ -1,0 +1,287 @@
+{
+  "spec_version": "0.1.0",
+  "topic": "score-o",
+  "description": "Score-O: order does not matter; score is the sum of points for distinct controls found.",
+  "cases": [
+    {
+      "id": "score-all",
+      "status": "agreed",
+      "description": "All ten controls in a random order. Happy; score 10 of 10.",
+      "input": {
+        "course_sets": ["score-o-31-40"],
+        "start_time": "10:00:00",
+        "finish_time": "10:11:00",
+        "punches": [
+          {"code": 35, "time": "10:01:00"},
+          {"code": 31, "time": "10:02:00"},
+          {"code": 40, "time": "10:03:00"},
+          {"code": 32, "time": "10:04:00"},
+          {"code": 38, "time": "10:05:00"},
+          {"code": 33, "time": "10:06:00"},
+          {"code": 39, "time": "10:07:00"},
+          {"code": 34, "time": "10:08:00"},
+          {"code": 37, "time": "10:09:00"},
+          {"code": 36, "time": "10:10:00"}
+        ]
+      },
+      "expected": {
+        "course": "score-o-31-40/score",
+        "verdict": "happy",
+        "labels": [],
+        "missing_controls": [],
+        "extra_controls": [],
+        "notes": [],
+        "race_time_seconds": 660,
+        "score": 10,
+        "max_score": 10
+      }
+    },
+    {
+      "id": "score-all-with-repeats-and-extras",
+      "status": "agreed",
+      "description": "All ten controls with repeats and an off-course 45. Repeats count once; 45 is extra.",
+      "input": {
+        "course_sets": ["score-o-31-40"],
+        "start_time": "10:00:00",
+        "finish_time": "10:14:00",
+        "punches": [
+          {"code": 31, "time": "10:01:00"},
+          {"code": 32, "time": "10:02:00"},
+          {"code": 32, "time": "10:03:00"},
+          {"code": 33, "time": "10:04:00"},
+          {"code": 45, "time": "10:05:00"},
+          {"code": 34, "time": "10:06:00"},
+          {"code": 35, "time": "10:07:00"},
+          {"code": 36, "time": "10:08:00"},
+          {"code": 31, "time": "10:09:00"},
+          {"code": 37, "time": "10:10:00"},
+          {"code": 38, "time": "10:11:00"},
+          {"code": 39, "time": "10:12:00"},
+          {"code": 40, "time": "10:13:00"}
+        ]
+      },
+      "expected": {
+        "course": "score-o-31-40/score",
+        "verdict": "happy",
+        "labels": [],
+        "missing_controls": [],
+        "extra_controls": [45],
+        "notes": [],
+        "race_time_seconds": 840,
+        "score": 10,
+        "max_score": 10
+      }
+    },
+    {
+      "id": "score-partial-seven",
+      "status": "proposed",
+      "description": "Seven of ten controls. Score 7. Proposed verdict: sad with the missing list, like EasyGecNG and EasySnec today.",
+      "open_questions": ["Q7"],
+      "input": {
+        "course_sets": ["score-o-31-40"],
+        "start_time": "10:00:00",
+        "finish_time": "10:08:00",
+        "punches": [
+          {"code": 40, "time": "10:01:00"},
+          {"code": 38, "time": "10:02:00"},
+          {"code": 36, "time": "10:03:00"},
+          {"code": 34, "time": "10:04:00"},
+          {"code": 32, "time": "10:05:00"},
+          {"code": 31, "time": "10:06:00"},
+          {"code": 33, "time": "10:07:00"}
+        ]
+      },
+      "expected": {
+        "course": "score-o-31-40/score",
+        "verdict": "sad",
+        "labels": ["missing"],
+        "missing_controls": [35, 37, 39],
+        "extra_controls": [],
+        "notes": [],
+        "race_time_seconds": 480,
+        "score": 7,
+        "max_score": 10
+      }
+    },
+    {
+      "id": "score-partial-half",
+      "status": "proposed",
+      "description": "Five of ten controls, exactly at the 0.5 threshold. Score 5.",
+      "open_questions": ["Q7"],
+      "input": {
+        "course_sets": ["score-o-31-40"],
+        "start_time": "10:00:00",
+        "finish_time": "10:06:00",
+        "punches": [
+          {"code": 39, "time": "10:01:00"},
+          {"code": 37, "time": "10:02:00"},
+          {"code": 35, "time": "10:03:00"},
+          {"code": 33, "time": "10:04:00"},
+          {"code": 31, "time": "10:05:00"}
+        ]
+      },
+      "expected": {
+        "course": "score-o-31-40/score",
+        "verdict": "sad",
+        "labels": ["missing"],
+        "missing_controls": [32, 34, 36, 38, 40],
+        "extra_controls": [],
+        "notes": [],
+        "race_time_seconds": 360,
+        "score": 5,
+        "max_score": 10
+      }
+    },
+    {
+      "id": "score-below-threshold",
+      "status": "proposed",
+      "description": "Three of ten controls. Under a uniform threshold this is unknown (neutral), which may be wrong for Score-O where partial runs are normal.",
+      "open_questions": ["Q7"],
+      "input": {
+        "course_sets": ["score-o-31-40"],
+        "start_time": "10:00:00",
+        "finish_time": "10:04:00",
+        "punches": [
+          {"code": 31, "time": "10:01:00"},
+          {"code": 35, "time": "10:02:00"},
+          {"code": 39, "time": "10:03:00"}
+        ]
+      },
+      "expected": {
+        "course": "unknown",
+        "verdict": "neutral",
+        "labels": [],
+        "missing_controls": null,
+        "extra_controls": null,
+        "notes": [],
+        "race_time_seconds": 240
+      }
+    },
+    {
+      "id": "score-missing-start",
+      "status": "agreed",
+      "description": "All ten controls, no start punch. Happy; no-time note.",
+      "input": {
+        "course_sets": ["score-o-31-40"],
+        "start_time": null,
+        "finish_time": "10:11:00",
+        "punches": [
+          {"code": 40, "time": "10:01:00"},
+          {"code": 39, "time": "10:02:00"},
+          {"code": 38, "time": "10:03:00"},
+          {"code": 37, "time": "10:04:00"},
+          {"code": 36, "time": "10:05:00"},
+          {"code": 35, "time": "10:06:00"},
+          {"code": 34, "time": "10:07:00"},
+          {"code": 33, "time": "10:08:00"},
+          {"code": 32, "time": "10:09:00"},
+          {"code": 31, "time": "10:10:00"}
+        ]
+      },
+      "expected": {
+        "course": "score-o-31-40/score",
+        "verdict": "happy",
+        "labels": [],
+        "missing_controls": [],
+        "extra_controls": [],
+        "notes": ["no_time_missing_start"],
+        "race_time_seconds": null,
+        "score": 10,
+        "max_score": 10
+      }
+    },
+    {
+      "id": "points-all",
+      "status": "agreed",
+      "description": "Score-O with point values (example set): all ten found, score 21 of 21.",
+      "input": {
+        "course_sets": ["example-score-points"],
+        "start_time": "10:00:00",
+        "finish_time": "10:11:00",
+        "punches": [
+          {"code": 31, "time": "10:01:00"},
+          {"code": 32, "time": "10:02:00"},
+          {"code": 33, "time": "10:03:00"},
+          {"code": 34, "time": "10:04:00"},
+          {"code": 35, "time": "10:05:00"},
+          {"code": 36, "time": "10:06:00"},
+          {"code": 37, "time": "10:07:00"},
+          {"code": 38, "time": "10:08:00"},
+          {"code": 39, "time": "10:09:00"},
+          {"code": 40, "time": "10:10:00"}
+        ]
+      },
+      "expected": {
+        "course": "example-score-points/score-points",
+        "verdict": "happy",
+        "labels": [],
+        "missing_controls": [],
+        "extra_controls": [],
+        "notes": [],
+        "race_time_seconds": 660,
+        "score": 21,
+        "max_score": 21
+      }
+    },
+    {
+      "id": "points-partial",
+      "status": "proposed",
+      "description": "Point values: 31 (1) 35 (2) 36 (2) 38 (3) 40 (5) found = 13.",
+      "open_questions": ["Q7"],
+      "input": {
+        "course_sets": ["example-score-points"],
+        "start_time": "10:00:00",
+        "finish_time": "10:06:00",
+        "punches": [
+          {"code": 40, "time": "10:01:00"},
+          {"code": 38, "time": "10:02:00"},
+          {"code": 36, "time": "10:03:00"},
+          {"code": 35, "time": "10:04:00"},
+          {"code": 31, "time": "10:05:00"}
+        ]
+      },
+      "expected": {
+        "course": "example-score-points/score-points",
+        "verdict": "sad",
+        "labels": ["missing"],
+        "missing_controls": [32, 33, 34, 37, 39],
+        "extra_controls": [],
+        "notes": [],
+        "race_time_seconds": 360,
+        "score": 13,
+        "max_score": 21
+      }
+    },
+    {
+      "id": "points-repeats-count-once",
+      "status": "proposed",
+      "description": "Point values with repeated punches: 40 40 38 38 37 36 35 = 5+3+2+2+2 = 14. Each control counts once.",
+      "open_questions": ["Q7"],
+      "input": {
+        "course_sets": ["example-score-points"],
+        "start_time": "10:00:00",
+        "finish_time": "10:08:00",
+        "punches": [
+          {"code": 40, "time": "10:01:00"},
+          {"code": 40, "time": "10:02:00"},
+          {"code": 38, "time": "10:03:00"},
+          {"code": 38, "time": "10:04:00"},
+          {"code": 37, "time": "10:05:00"},
+          {"code": 36, "time": "10:06:00"},
+          {"code": 35, "time": "10:07:00"}
+        ]
+      },
+      "expected": {
+        "course": "example-score-points/score-points",
+        "verdict": "sad",
+        "labels": ["missing"],
+        "missing_controls": [31, 32, 33, 34, 39],
+        "extra_controls": [],
+        "notes": [],
+        "race_time_seconds": 480,
+        "score": 14,
+        "max_score": 21
+      }
+    }
+  ]
+}

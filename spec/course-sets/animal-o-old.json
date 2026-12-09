@@ -1,0 +1,229 @@
+{
+  "spec_version": "0.1.0",
+  "id": "animal-o-old",
+  "name": "Old Animal-O",
+  "short_name": "Old",
+  "status": "agreed",
+  "builtin": true,
+  "description": "The original Animal-O courses from EasyGecNG, on two blocks of controls (31-40 and 41-50). The 41-50 block is the 31-40 block with 10 added to every code.",
+  "sources": [
+    "EasyGecNG data/Animal-O_31-40 & 41-50.egc (commit 129559793b63229e6a6f2d3c5e50ca467a84609d), parsed by script, inline courses only"
+  ],
+  "notes": [
+    "Course names in the source are \"5 Lion\", \"10 Lion\" and so on, and each name appears once per block. They are kept in \"source_name\"; \"name\" is the animal and \"group\" tells the copies apart (e.g. \"5s 31-40\").",
+    "No animal or emoji labels per control code are known for this set; the New Animal-O labels are for the new kit's control flags and may not apply (spec README, open question Q5).",
+    "Source score course \"Score 41-50\" lists [41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 32]; [32] is a stray code from the other block (probably a data-entry slip). Left out of this set: Score-O 31-40 is covered by the score-o-31-40 set; there is no built-in Score-O 41-50 set yet (spec README, open question Q4).",
+    "Source score course \"Score 31-40\" lists [31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 42]; [42] is a stray code from the other block (probably a data-entry slip). Left out of this set: Score-O 31-40 is covered by the score-o-31-40 set; there is no built-in Score-O 41-50 set yet (spec README, open question Q4)."
+  ],
+  "event_controls": [31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50],
+  "courses": [
+    {
+      "id": "lion-5-31",
+      "name": "Lion",
+      "source_name": "5 Lion",
+      "type": "inline",
+      "group": "5s 31-40",
+      "controls": [31, 33, 35, 38, 34]
+    },
+    {
+      "id": "frog-5-31",
+      "name": "Frog",
+      "source_name": "5 Frog",
+      "type": "inline",
+      "group": "5s 31-40",
+      "controls": [32, 34, 37, 39, 40]
+    },
+    {
+      "id": "turtle-5-31",
+      "name": "Turtle",
+      "source_name": "5 Turtle",
+      "type": "inline",
+      "group": "5s 31-40",
+      "controls": [39, 33, 31, 37, 36]
+    },
+    {
+      "id": "sheep-5-31",
+      "name": "Sheep",
+      "source_name": "5 Sheep",
+      "type": "inline",
+      "group": "5s 31-40",
+      "controls": [40, 32, 36, 39, 31]
+    },
+    {
+      "id": "tiger-5-31",
+      "name": "Tiger",
+      "source_name": "5 Tiger",
+      "type": "inline",
+      "group": "5s 31-40",
+      "controls": [36, 35, 37, 33, 38]
+    },
+    {
+      "id": "fish-5-31",
+      "name": "Fish",
+      "source_name": "5 Fish",
+      "type": "inline",
+      "group": "5s 31-40",
+      "controls": [34, 38, 35, 32, 40]
+    },
+    {
+      "id": "lion-10-31",
+      "name": "Lion",
+      "source_name": "10 Lion",
+      "type": "inline",
+      "group": "10s 31-40",
+      "controls": [31, 32, 33, 34, 35, 36, 37, 38, 39, 40]
+    },
+    {
+      "id": "dog-10-31",
+      "name": "Dog",
+      "source_name": "10 Dog",
+      "type": "inline",
+      "group": "10s 31-40",
+      "controls": [33, 36, 39, 34, 37, 40, 35, 38, 31, 32]
+    },
+    {
+      "id": "pig-10-31",
+      "name": "Pig",
+      "source_name": "10 Pig",
+      "type": "inline",
+      "group": "10s 31-40",
+      "controls": [35, 32, 31, 36, 40, 37, 39, 33, 34, 38]
+    },
+    {
+      "id": "elephant-10-31",
+      "name": "Elephant",
+      "source_name": "10 Elephant",
+      "type": "inline",
+      "group": "10s 31-40",
+      "controls": [37, 40, 36, 33, 39, 34, 32, 38, 35, 31]
+    },
+    {
+      "id": "frog-10-31",
+      "name": "Frog",
+      "source_name": "10 Frog",
+      "type": "inline",
+      "group": "10s 31-40",
+      "controls": [32, 34, 36, 38, 40, 31, 33, 35, 37, 39]
+    },
+    {
+      "id": "sheep-10-31",
+      "name": "Sheep",
+      "source_name": "10 Sheep",
+      "type": "inline",
+      "group": "10s 31-40",
+      "controls": [40, 35, 34, 39, 32, 38, 36, 31, 37, 33]
+    },
+    {
+      "id": "tiger-10-31",
+      "name": "Tiger",
+      "source_name": "10 Tiger",
+      "type": "inline",
+      "group": "10s 31-40",
+      "controls": [36, 33, 40, 39, 37, 32, 34, 31, 38, 35]
+    },
+    {
+      "id": "lion-5-41",
+      "name": "Lion",
+      "source_name": "5 Lion",
+      "type": "inline",
+      "group": "5s 41-50",
+      "controls": [41, 43, 45, 48, 44]
+    },
+    {
+      "id": "frog-5-41",
+      "name": "Frog",
+      "source_name": "5 Frog",
+      "type": "inline",
+      "group": "5s 41-50",
+      "controls": [42, 44, 47, 49, 50]
+    },
+    {
+      "id": "turtle-5-41",
+      "name": "Turtle",
+      "source_name": "5 Turtle",
+      "type": "inline",
+      "group": "5s 41-50",
+      "controls": [49, 43, 41, 47, 46]
+    },
+    {
+      "id": "sheep-5-41",
+      "name": "Sheep",
+      "source_name": "5 Sheep",
+      "type": "inline",
+      "group": "5s 41-50",
+      "controls": [50, 42, 46, 49, 41]
+    },
+    {
+      "id": "tiger-5-41",
+      "name": "Tiger",
+      "source_name": "5 Tiger",
+      "type": "inline",
+      "group": "5s 41-50",
+      "controls": [46, 45, 47, 43, 48]
+    },
+    {
+      "id": "fish-5-41",
+      "name": "Fish",
+      "source_name": "5 Fish",
+      "type": "inline",
+      "group": "5s 41-50",
+      "controls": [44, 48, 45, 42, 50]
+    },
+    {
+      "id": "lion-10-41",
+      "name": "Lion",
+      "source_name": "10 Lion",
+      "type": "inline",
+      "group": "10s 41-50",
+      "controls": [41, 42, 43, 44, 45, 46, 47, 48, 49, 50]
+    },
+    {
+      "id": "dog-10-41",
+      "name": "Dog",
+      "source_name": "10 Dog",
+      "type": "inline",
+      "group": "10s 41-50",
+      "controls": [43, 46, 49, 44, 47, 50, 45, 48, 41, 42]
+    },
+    {
+      "id": "pig-10-41",
+      "name": "Pig",
+      "source_name": "10 Pig",
+      "type": "inline",
+      "group": "10s 41-50",
+      "controls": [45, 42, 41, 46, 50, 47, 49, 43, 44, 48]
+    },
+    {
+      "id": "elephant-10-41",
+      "name": "Elephant",
+      "source_name": "10 Elephant",
+      "type": "inline",
+      "group": "10s 41-50",
+      "controls": [47, 50, 46, 43, 49, 44, 42, 48, 45, 41]
+    },
+    {
+      "id": "frog-10-41",
+      "name": "Frog",
+      "source_name": "10 Frog",
+      "type": "inline",
+      "group": "10s 41-50",
+      "controls": [42, 44, 46, 48, 50, 41, 43, 45, 47, 49]
+    },
+    {
+      "id": "sheep-10-41",
+      "name": "Sheep",
+      "source_name": "10 Sheep",
+      "type": "inline",
+      "group": "10s 41-50",
+      "controls": [50, 45, 44, 49, 42, 48, 46, 41, 47, 43]
+    },
+    {
+      "id": "tiger-10-41",
+      "name": "Tiger",
+      "source_name": "10 Tiger",
+      "type": "inline",
+      "group": "10s 41-50",
+      "controls": [46, 43, 50, 49, 47, 42, 44, 41, 48, 45]
+    }
+  ]
+}

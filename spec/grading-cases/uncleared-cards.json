@@ -1,0 +1,233 @@
+{
+  "spec_version": "0.1.0",
+  "topic": "uncleared-cards",
+  "description": "Uncleared cards: drop the earlier run by card order (one time comparison to find the boundary), grade the rest, and show the clear-your-card note.",
+  "cases": [
+    {
+      "id": "earlier-run-dropped",
+      "status": "agreed",
+      "description": "Card holds an earlier Dog run (09:01-09:05) and today's Lion run after the 10:00 start. Dog punches are before the boundary and dropped; Lion is graded happy; clear_your_card note.",
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:06:00",
+        "punches": [
+          {"code": 33, "time": "09:01:00"},
+          {"code": 32, "time": "09:02:00"},
+          {"code": 40, "time": "09:03:00"},
+          {"code": 38, "time": "09:04:00"},
+          {"code": 34, "time": "09:05:00"},
+          {"code": 31, "time": "10:01:00"},
+          {"code": 33, "time": "10:02:00"},
+          {"code": 36, "time": "10:03:00"},
+          {"code": 38, "time": "10:04:00"},
+          {"code": 39, "time": "10:05:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/lion",
+        "verdict": "happy",
+        "labels": [],
+        "missing_controls": [],
+        "extra_controls": [],
+        "notes": ["clear_your_card"],
+        "race_time_seconds": 360,
+        "dropped_punches": 5
+      }
+    },
+    {
+      "id": "earlier-run-same-course-does-not-help",
+      "status": "agreed",
+      "description": "Earlier complete Lion run, then today's Lion run with 36 skipped. The old 36 is dropped and cannot fill the gap: sad, missing 36, plus clear_your_card.",
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:05:00",
+        "punches": [
+          {"code": 31, "time": "09:01:00"},
+          {"code": 33, "time": "09:02:00"},
+          {"code": 36, "time": "09:03:00"},
+          {"code": 38, "time": "09:04:00"},
+          {"code": 39, "time": "09:05:00"},
+          {"code": 31, "time": "10:01:00"},
+          {"code": 33, "time": "10:02:00"},
+          {"code": 38, "time": "10:03:00"},
+          {"code": 39, "time": "10:04:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/lion",
+        "verdict": "sad",
+        "labels": ["missing"],
+        "missing_controls": [36],
+        "extra_controls": [],
+        "notes": ["clear_your_card"],
+        "race_time_seconds": 300,
+        "dropped_punches": 5
+      }
+    },
+    {
+      "id": "earlier-run-partly-inside-tolerance",
+      "status": "agreed",
+      "description": "The earlier run's last two punches (09:55, 09:56) fall inside the 300 s start tolerance before the 10:00 start, so the boundary is at 38 (09:55) and those two old punches are kept (34 shows as an extra; 38 is also a Lion control). Lion is still happy. Shows the trade-off of the tolerance.",
+      "open_questions": ["Q18"],
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:06:00",
+        "punches": [
+          {"code": 40, "time": "09:53:00"},
+          {"code": 32, "time": "09:54:00"},
+          {"code": 38, "time": "09:55:00"},
+          {"code": 34, "time": "09:56:00"},
+          {"code": 31, "time": "10:01:00"},
+          {"code": 33, "time": "10:02:00"},
+          {"code": 36, "time": "10:03:00"},
+          {"code": 38, "time": "10:04:00"},
+          {"code": 39, "time": "10:05:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/lion",
+        "verdict": "happy",
+        "labels": [],
+        "missing_controls": [],
+        "extra_controls": [34],
+        "notes": ["clear_your_card"],
+        "race_time_seconds": 360,
+        "dropped_punches": 2
+      }
+    },
+    {
+      "id": "same-course-twice-after-start",
+      "status": "agreed",
+      "description": "Lion punched twice after the start (the child ran it again without punching Start). Extra check in section 0: the remaining punches contain the same course twice, so show clear_your_card. Grade stays happy.",
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": "10:00:00",
+        "finish_time": "10:15:00",
+        "punches": [
+          {"code": 31, "time": "10:01:00"},
+          {"code": 33, "time": "10:02:00"},
+          {"code": 36, "time": "10:03:00"},
+          {"code": 38, "time": "10:04:00"},
+          {"code": 39, "time": "10:05:00"},
+          {"code": 31, "time": "10:10:00"},
+          {"code": 33, "time": "10:11:00"},
+          {"code": 36, "time": "10:12:00"},
+          {"code": 38, "time": "10:13:00"},
+          {"code": 39, "time": "10:14:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/lion",
+        "verdict": "happy",
+        "labels": [],
+        "missing_controls": [],
+        "extra_controls": [],
+        "notes": ["clear_your_card"],
+        "race_time_seconds": 900,
+        "dropped_punches": 0
+      }
+    },
+    {
+      "id": "no-start-latest-occurrences",
+      "status": "proposed",
+      "description": "Uncleared card with an earlier Lion run and today's Dog run, and no start punch. With no start, all punches are used and each code is matched by its latest occurrence (31 36 39 33 32 40 38 34), so Dog is complete and Lion is not. Nothing was dropped, so no clear_your_card note.",
+      "open_questions": ["Q10"],
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": null,
+        "finish_time": "10:06:00",
+        "punches": [
+          {"code": 31, "time": "09:01:00"},
+          {"code": 33, "time": "09:02:00"},
+          {"code": 36, "time": "09:03:00"},
+          {"code": 38, "time": "09:04:00"},
+          {"code": 39, "time": "09:05:00"},
+          {"code": 33, "time": "10:01:00"},
+          {"code": 32, "time": "10:02:00"},
+          {"code": 40, "time": "10:03:00"},
+          {"code": 38, "time": "10:04:00"},
+          {"code": 34, "time": "10:05:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/dog",
+        "verdict": "happy",
+        "labels": [],
+        "missing_controls": [],
+        "extra_controls": [31, 36, 39],
+        "notes": ["no_time_missing_start"],
+        "race_time_seconds": null,
+        "dropped_punches": 0
+      }
+    },
+    {
+      "id": "no-start-same-course-twice",
+      "status": "proposed",
+      "description": "No start punch and Lion appears twice in a row (earlier run plus today's run). Latest occurrences give a complete Lion; the same-course-twice check adds clear_your_card.",
+      "open_questions": ["Q10"],
+      "input": {
+        "course_sets": ["animal-o-new"],
+        "start_time": null,
+        "finish_time": "10:06:00",
+        "punches": [
+          {"code": 31, "time": "09:01:00"},
+          {"code": 33, "time": "09:02:00"},
+          {"code": 36, "time": "09:03:00"},
+          {"code": 38, "time": "09:04:00"},
+          {"code": 39, "time": "09:05:00"},
+          {"code": 31, "time": "10:01:00"},
+          {"code": 33, "time": "10:02:00"},
+          {"code": 36, "time": "10:03:00"},
+          {"code": 38, "time": "10:04:00"},
+          {"code": 39, "time": "10:05:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/lion",
+        "verdict": "happy",
+        "labels": [],
+        "missing_controls": [],
+        "extra_controls": [],
+        "notes": ["no_time_missing_start", "clear_your_card"],
+        "race_time_seconds": null,
+        "dropped_punches": 0
+      }
+    },
+    {
+      "id": "earlier-run-on-other-block",
+      "status": "agreed",
+      "description": "Earlier run on the 41-50 block (old Lion 5 shifted), then today's new Lion. Both Animal-O sets enabled. Old punches dropped; new Lion happy.",
+      "input": {
+        "course_sets": ["animal-o-new", "animal-o-old"],
+        "start_time": "10:00:00",
+        "finish_time": "10:06:00",
+        "punches": [
+          {"code": 41, "time": "09:01:00"},
+          {"code": 43, "time": "09:02:00"},
+          {"code": 45, "time": "09:03:00"},
+          {"code": 48, "time": "09:04:00"},
+          {"code": 44, "time": "09:05:00"},
+          {"code": 31, "time": "10:01:00"},
+          {"code": 33, "time": "10:02:00"},
+          {"code": 36, "time": "10:03:00"},
+          {"code": 38, "time": "10:04:00"},
+          {"code": 39, "time": "10:05:00"}
+        ]
+      },
+      "expected": {
+        "course": "animal-o-new/lion",
+        "verdict": "happy",
+        "labels": [],
+        "missing_controls": [],
+        "extra_controls": [],
+        "notes": ["clear_your_card"],
+        "race_time_seconds": 360,
+        "dropped_punches": 5,
+        "display_name": "New: Lion"
+      }
+    }
+  ]
+}
