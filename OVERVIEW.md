@@ -289,6 +289,7 @@ EasyGecNG does both: readout plus runner names, rankings and HTML/CSV export. Ea
    - Hardware testing needs a person; Claude can build the prototype.
 
 ### Phase 1 — Shared spec and test vectors (helps whichever app wins)
+- **Started 2026-12-09:** see [`spec/`](spec/README.md): course sets as JSON, 79 grading cases (55 agreed, 24 proposed), schemas, and a checker script (`python3 -I spec/tools/check_spec.py`). Its README lists 21 open questions.
 - `courses/animal-o.json`: the canonical course data, including emoji or animal per code.
 - `grading-cases.json`: input punches, start/finish, and courses → expected detected course, status (OK / MISSED / INCOMPLETE / SHUFFLED) and per-control results. Include cases for uncleared cards, doubled punches, extra punches, swaps and missing finish.
 - Run these cases in both NGZ (Jest) and EasySnec (pytest) so the two behave the same until one is retired.
@@ -384,6 +385,7 @@ Python-in-the-browser notes: the first download is several MB for the Python run
   - *Saving its own data* (events, course sets, read log) goes into private browser storage. No prompt, but it lives inside the browser.
   - *Opening a file* (e.g. an IOF XML course file) needs the user to pick it in a file dialog or drag it onto the page.
   - *Saving or exporting* is either an ordinary download (CSV) or, in Chrome/Edge, a "Save as" dialog. After that, the app can keep writing to that same file (e.g. an auto-saving read log) once the user grants permission. Chrome can remember the permission for installed apps.
+- **Offline (installed PWA): how a teacher uses it.** Once, with internet, open the link in Chrome or Edge and click **Install**. At the event, open it from its icon with no internet. Results stay on the device, with an Export button for a CSV. Updates arrive the next time it's online. Details:
 - **Offline (installed PWA)**
   - *How it works:* on the first visit while online, a small *service worker* script stores the whole app (about 1 MB: code, faces, sounds) on the device. The user clicks "Install app" to get a normal icon and window. From then on, it starts and runs with no internet. The station connection is local USB anyway. Updates download quietly the next time the device is online.
   - **Install before the event.** A device that has never opened the app can't get it in a field with no signal, so the teacher setup steps should say "open the link and click Install while on Wi-Fi". Show a "Ready for offline use ✓" indicator in the app.
@@ -520,6 +522,21 @@ That points to one shape: a **pure core library** (protocol, grading, course dat
 - a site where the device can never get online, not even once to install the web app
 
 In most cases, getting a desktop app approved takes the same IT effort as getting Chrome installed. So **start web-only**, keep the serial adapter separate so a desktop shell stays cheap to add, and build it only if these cases show up in practice.
+
+**Keeping the UI as readable as Slint (web UI guidelines).** Slint's declarative layout files are easy to read. A web UI can keep that:
+- **Use a component framework whose files read like Slint files.** Suggested: **Svelte**. Each part of the screen is one file holding its markup, a little logic and its styles, with very little boilerplate.
+- **Lay out with CSS grid "template areas"** (e.g. `grid-template-areas: "mistakes face"`), so the layout reads like a small picture of the screen.
+- **One file per screen or part,** named like the screens: `SetupScreen`, `ResultScreen`, `Face`, `CourseSetToggle`.
+- **One theme file** for colors and sizes (like EasySnec's `theme.slint`).
+- **Components only display data.** All grading logic lives in the core, and nothing manipulates the page by hand.
+- **A "gallery" page** shows every result state with fake data (happy, sad, shuffle, backwards, no time, clear your card, unknown course, ambiguous). It replaces Slint's live preview, makes UI review easy, and serves as screenshot tests.
+- **Live reload** while editing, like the Slint viewer, and **automatic formatting** (Prettier).
+
+Why HTML/CSS is easier to maintain, for Claude and for people:
+- far more examples and answers exist than for Slint (whose Python bindings are beta)
+- the standards are stable
+- browser developer tools show which code made each element
+- headless Chrome lets the UI be rendered, screenshotted and tested automatically, including by Claude in this environment
 
 ### 6.6 Technology options, pros and cons
 
